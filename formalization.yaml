@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formalization of Erdős Problem #732 Part (ii) (Lower Bound on Block-Compatible PBD Size Profiles)"
+  description: >-
+    A complete, self-contained Lean 4 formalization of Erdos732.erdos_732.parts.ii from
+    google-deepmind/formal-conjectures (commit 7c03ccd3839e2bf74d90a25d7d20090a5e538640):
+    there exists a constant c > 0 (explicitly c = 1/12) such that for all sufficiently
+    large n, at least exp(c * sqrt(n) * log(n)) distinct block-size profiles arise from
+    pairwise balanced designs on n labeled vertices.
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B05", "05C65"]
+
+sources:
+  - title: "Erdős Problem #732 (Block-compatible sequences for pairwise balanced designs)"
+    authors:
+      - "Noga Alon"
+    id: "https://www.erdosproblems.com/732"
+    type: "other"
+    location: "https://www.erdosproblems.com/732"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Alon proved there are at least 2^((1/2 + o(1)) sqrt(n) log(n)) block-compatible
+      sequences. This formalization gives a completely self-contained elementary proof
+      of the statement with explicit constant c = 1/12 using affine planes AG(2, p) and
+      Bertrand's postulate.
+  - title: "Formal Conjectures: ErdosProblems/732.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/7c03ccd3839e2bf74d90a25d7d20090a5e538640/FormalConjectures/ErdosProblems/732.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/7c03ccd3839e2bf74d90a25d7d20090a5e538640/FormalConjectures/ErdosProblems/732.lean"
+    relationship: "other"
+    note: >-
+      Pinned upstream commit 7c03ccd3839e2bf74d90a25d7d20090a5e538640;
+      Challenge.lean and Erdos732.lean match Finset.IsPairwiseBalancedDesign,
+      Finset.blockSizeProfile, Hypergraph.blockSizeProfiles, and
+      Erdos732.erdos_732.parts.ii word-for-word.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/7c03ccd3839e2bf74d90a25d7d20090a5e538640/FormalConjectures/ErdosProblems/732.lean"
+    relationship: "builds-on"
+    note: >-
+      Proves erdos_732.parts.ii in google-deepmind/formal-conjectures at commit
+      7c03ccd3839e2bf74d90a25d7d20090a5e538640.
+
+status:
+  scope: >-
+    Proves Erdos732.erdos_732.parts.ii with zero sorry, zero native_decide, no weakened
+    hypotheses, and standard Lean axioms [propext, Classical.choice, Quot.sound] only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Antigravity agent)"]
+      framework: "Lean 4 + Mathlib v4.36.0"
+      tool_setup: >-
+        Lean 4.36.0 formalization with Mathlib v4.36.0, local lake build and
+        #print axioms audit, and comparator.json configured for Palomar CI Comparator
+        verification against Challenge and Solution.
+      cost:
+        wall_time: "~5 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple Silicon macOS)"
+      prompting_notes: >-
+        Self-contained affine plane construction: pick a prime p in (⌊√n⌋/2, ⌊√n⌋] via
+        Bertrand's postulate, embed AG(2, p) into Fin n, independently shrink prescribed
+        counts a(r) ∈ {0, ..., p - 1} of slope-r lines to size r + 3 (replacing omitted
+        pairs by size-2 blocks), and recover a from block-size counts.
+  spend_usd: "not tracked"
+  notes: >-
+    Formalized in Lean 4.36.0 and verified locally via lake build and #print axioms
+    (standard axioms only), with comparator.json configured for Palomar Comparator.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Antigravity verification agent"
+  notes: >-
+    Automated verification checked word-for-word statement alignment against
+    google-deepmind/formal-conjectures at commit 7c03ccd3839e2bf74d90a25d7d20090a5e538640
+    (FormalConjectures/ErdosProblems/732.lean and
+    FormalConjecturesForMathlib/Combinatorics/Hypergraph/Finite.lean), confirmed Lean Expr
+    type and definition-value equality between Challenge and Solution for
+    Finset.IsPairwiseBalancedDesign, Finset.blockSizeProfile, Hypergraph.blockSizeProfiles,
+    and Erdos732.erdos_732.parts.ii, confirmed lake build exits 0 with zero warnings in
+    Erdos732.lean and Solution.lean, zero sorry/native_decide/decide +kernel/custom axioms,
+    and #print axioms yields only [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos732"
+  statements:
+    - source: "Erdős Problem #732 Part (ii), exponential lower bound exp(c sqrt(n) log n)"
+      lean: "Erdos732.erdos_732.parts.ii"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact match to Erdos732.erdos_732.parts.ii in google-deepmind/formal-conjectures
+        (commit 7c03ccd3839e2bf74d90a25d7d20090a5e538640).
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team,
+  Paul Erdős, and Noga Alon.
